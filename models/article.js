@@ -11,10 +11,14 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       this.belongsTo(models.Author, { 
-        foreignKey: {
-        name: 'Author_id',
-        field: 'author_id',
-      }});
+        foreignKey: 'author_id',
+    },
+      this.belongsToMany(models.Tags, {
+        through: 'ArticleTags',
+        foreignKey: 'articleId',
+        otherKey: 'tagId'
+      })
+    );
     }
   }
   Article.init({

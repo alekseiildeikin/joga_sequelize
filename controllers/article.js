@@ -18,7 +18,7 @@ const getAllArticles = (req, res) => {
 
 const getArticleBySlug = (req, res) => {
     const slug = req.params.slug;
-    models.Article.findOne({ where: { slug: req.params.slug }, include: [{ model: models.Author }] })
+    models.Article.findOne({ where: { slug: req.params.slug }, include: [{ model: models.Author }, { model: models.Tags, through: { model: models.ArticleTags } }] })
     .then(article => {
         if (!article) {
             return res.status(404).json({ message: 'Article not found' });
