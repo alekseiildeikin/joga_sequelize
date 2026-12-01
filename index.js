@@ -16,6 +16,9 @@ sequelize.authenticate()
     });
 
 const articleRouter = require('./routes/article');
+const authorRouter = require('./routes/author');
+
+app.use('/', authorRouter);
 app.use('/', articleRouter);
 app.use('/article', articleRouter);
 
