@@ -15,10 +15,6 @@ sequelize.authenticate()
         console.error('Unable to connect to the database:', err);
     });
 
-app.get('/', (req, res) => {
-    res.json({ message: "get all articles" });
-});
-
 app.get('/article/:slug', (req, res) => {
     res.json({ message: `get article by slug: ${req.params.slug}` });
 });
@@ -27,7 +23,9 @@ app.get('/author/:id', (req, res) => {
     res.json({ message: `get author's articles by author id: ${req.params.id}` });
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+const articleRouter = require('./routes/article');
+app.use('/', articleRouter);
+
+app.listen(3000, () => {
+    console.log(`Server is running on http://localhost:3000`);
 });
