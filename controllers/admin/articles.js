@@ -20,6 +20,43 @@ const createArticle = (req, res) => {
     });
 };
 
+const updateArticle = (req, res) => {
+    const articleId = req.params.id;
+
+    if (req.method === 'GET') {
+        Promise.all([
+            models.Article.findByPk(articleId),
+            models.Author.findAll()
+        ])
+        .then(([article, authors]) => {
+            if (!article) {
+                return res.status(404).send('Article not found');
+            }
+            return res.status(200).json({ article, authors });
+        })
+        .catch(error => {
+            return res.status(500).send(error.message);
+        });
+    } else if (req.method === 'POST') {
+        const { name, slug, image, body, author_id } = req.body;
+
+        models.Article.findByPk(articleId)
+        .then(article => {
+            if (!article) {
+                return res.status(404).send('Article not found');
+            }
+            return article.update({ name, slug, image, body, authorId: author_id });
+        })
+        .then(article => {
+            return res.status(200).json({ article });
+        })
+        .catch(error => {
+            return res.status(500).send(error.message);
+        });
+    }
+};
+
 module .exports = {
-    createArticle
+    createArticle,
+    updateArticle
 };
