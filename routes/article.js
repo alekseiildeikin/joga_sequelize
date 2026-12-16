@@ -10,6 +10,7 @@ class ArticleRouter {
     initRoutes() {
         this.router.get('/', this.articleController.getAllArticles);
         this.router.get('/articles', this.articleController.getAllArticles);
+        this.router.get('/articles/:slug', this.articleController.getArticleBySlug);
     }
 
     getRouter() {
