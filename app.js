@@ -3,14 +3,15 @@ const ArticleRouter = require("./routes/article");
 const ArticleController = require("./controllers/ArticleController");
 const ArticleService = require("./services/ArticleService");
 const ArticleRepository = require("./repositories/ArticleRepository");
+const ErrorHandler = require("./middleware/ErrorHandler");
 
 class Application {
     constructor(database) {
         this.database = database;
         this.app = express();
-
         this.configureMiddleware();
         this.configureRoutes();
+        this.configureErrorHandling();
     }
 
     configureMiddleware() {
@@ -28,6 +29,11 @@ class Application {
         const articleRouter = new ArticleRouter(articleController);
 
         this.app.use("/", articleRouter.getRouter());
+    }
+
+    configureErrorHandling() {
+        const errorHandler = new ErrorHandler();
+        this.app.use(errorHandler.handle);
     }
 
     getApp() {
