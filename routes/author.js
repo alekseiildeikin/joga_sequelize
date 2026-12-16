@@ -1,7 +1,20 @@
-const express = require('express');
-const router = express.Router();
-const authorcontroller = require('../controllers/author');
+const express = require("express");
 
-router.get('/author/:id', authorcontroller.getAllArticlesByAuthor);
+class AuthorRouter {
+    constructor(authorController) {
+        this.authorController = authorController;
+        this.router = express.Router();
+        this.configureRoutes();
+    }
 
-module.exports = router;
+    configureRoutes() {
+        this.router.get("/authors", this.authorController.getAllAuthors);
+        this.router.get("/authors/:id", this.authorController.getAuthorById);
+    }
+
+    getRouter() {
+        return this.router;
+    }
+}
+
+module.exports = AuthorRouter;
