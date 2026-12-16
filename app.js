@@ -1,4 +1,8 @@
 const express = require("express");
+const ArticleRouter = require("./routes/article");
+const ArticleController = require("./controllers/ArticleController");
+const ArticleService = require("./services/ArticleService");
+const ArticleRepository = require("./repositories/ArticleRepository");
 
 class Application {
     constructor(database) {
@@ -18,11 +22,12 @@ class Application {
     }
 
     configureRoutes () {
-        this.app.get("/", (req, res) => {
-        res.status (200) . json({
-        message: "Welcome to sequelize application."
-        });
-    })
+        const articleRepository = new ArticleRepository(this.database.Article);
+        const articleService = new ArticleService(articleRepository);
+        const articleController = new ArticleController(articleService);
+        const articleRouter = new ArticleRouter(articleController);
+
+        this.app.use("/", articleRouter.getRouter());
     }
 
     getApp() {
